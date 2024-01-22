@@ -1,0 +1,1 @@
+cd "c:\UserDataDISK\Documents\Codes\Cards\" ; if ($?) { gcc Cards.c -o Cards -lmingw32 -lSDL2main -lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer -mconsole } ; if ($?) { .\Cards }
