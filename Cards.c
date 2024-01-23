@@ -58,7 +58,7 @@ SDL_Texture* TextureToDisplayText(const char *readytext, int fontsize, SDL_Rende
     return SDL_CreateTextureFromSurface(txtrenderer, surface_txtGameStart);
 }
 //快捷函数：判断鼠标点到框上
-int CardIsClicked(SDL_Rect *RectClicked, SDL_Event *EventClicked){
+int RectIsClicked(SDL_Rect *RectClicked, SDL_Event *EventClicked){
     return EventClicked->motion.x >= RectClicked->x && EventClicked->motion.x < RectClicked->x + RectClicked->w &&
             EventClicked->motion.y >= RectClicked->y && EventClicked->motion.y < RectClicked->y + RectClicked->h;
 }
@@ -200,6 +200,9 @@ int SDL_main(int argc, char *argv[]){
         while(warunning){
 
             SDL_WaitEvent(&event_ChooseCard);
+            if(event_ChooseCard.type == SDL_KEYUP){
+                printf("keyboard pressed");
+            }
             switch(event_ChooseCard.type){
                 case SDL_QUIT://退出
                     return 0;
@@ -207,7 +210,7 @@ int SDL_main(int argc, char *argv[]){
                 case SDL_MOUSEBUTTONUP:
                     warunning = 0;
                     if(event_ChooseCard.button.button == SDL_BUTTON_LEFT){//左键
-                        if (CardIsClicked(&rect_StartChallenge, &event_ChooseCard)){
+                        if (RectIsClicked(&rect_StartChallenge, &event_ChooseCard)){
                             if(count >= 1 && count <= 3){
                                 running = 0;
                             }else if(count == 0 || count == 4){
@@ -216,7 +219,7 @@ int SDL_main(int argc, char *argv[]){
                                 SDL_RenderPresent(renderer);
                                 while(1){
                                     SDL_WaitEvent(&event_ChooseWarning);
-                                    if(event_ChooseWarning.type == SDL_MOUSEBUTTONUP || event_ChooseWarning.type == SDL_KEYDOWN){
+                                    if(event_ChooseWarning.type == SDL_MOUSEBUTTONUP){
                                         SDL_RenderClear(renderer);
                                         printf("Error is done\n");
                                         break;
